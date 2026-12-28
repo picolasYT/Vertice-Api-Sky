@@ -1,6 +1,6 @@
-# Vértice Sky 2.1
+# Vértice Sky 2.1.1
 
-Asistente de escritorio original para Windows x64, con Vértice AI. [Instalador](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.1.0/VerticeSky-Setup.exe) · [Versión portable](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.1.0/VerticeSky-Windows-x64.zip).
+Asistente de escritorio original para Windows x64, con Vértice AI. [Instalador](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.1.1/VerticeSky-Setup.exe) · [Versión portable](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.1.1/VerticeSky-Windows-x64.zip).
 
 ## Usar
 1. Ingresá la clave de Vértice y conectá. Elegí el modelo; para visión, seleccioná uno multimodal.
@@ -19,3 +19,9 @@ dotnet publish -c Release -r win-x64 --self-contained true -o publish
 .\publish\VerticeSky.exe
 ```
 El instalador se genera con Inno Setup mediante GitHub Actions. No está firmado. No requiere administrador. Referencia funcional BUA Dive, sin copiar su código ni su interfaz.
+
+## Correcciones 2.1.1
+- Acepta coordenadas nulas, acciones JSON anidadas, bloques Markdown y llamadas de herramienta compatibles. Las respuestas malformadas se pausan sin imprimir JSON de control.
+- Las órdenes directas de abrir Calculadora, Bloc de notas, Explorador y Configuración se resuelven localmente, sin gastar créditos ni esperar al proveedor. Las acciones del modelo siguen requiriendo autorización.
+- La barra muestra segundos transcurridos, tiempo máximo hasta primer token (50 s) e inactividad (35 s). Un 429 se identifica por separado; solo se reintenta una vez si el servidor indica una espera corta. Se puede configurar un modelo alternativo para texto; no se cambia el modelo de visión automáticamente. Si falla, se pausa la tarea y Retomar permite probar otra vez.
+- Pruebas de regresión con respuestas simuladas: `dotnet run --project tests/Regression.csproj -c Release`.

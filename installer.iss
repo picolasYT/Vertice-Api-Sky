@@ -1,7 +1,7 @@
 [Setup]
 AppId=VerticeSky2
 AppName=Vertice Sky
-AppVersion=2.1.0
+AppVersion=2.1.1
 AppPublisher=Vertice
 AppPublisherURL=https://github.com/picolasYT/Vertice-Api-Sky
 DefaultDirName={localappdata}\Programs\Vertice Sky
