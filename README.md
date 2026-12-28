@@ -4,7 +4,7 @@ Asistente de escritorio para Windows x64 que utiliza exclusivamente [Vértice AP
 
 ## Instalación
 
-Descargá `Vertice-Sky-Setup.exe` desde [Releases](https://github.com/picolasYT/Vertice-Api-Sky/releases) cuando termine la compilación de GitHub Actions. Abrí el asistente, elegí si querés acceso directo en el escritorio y pulsá **Instalar**. No hace falta la consola ni permisos de administrador. Windows 10/11 con .NET Framework 4.8.
+Descargá [Vertice-Sky-Setup.exe](https://github.com/picolasYT/Vertice-Api-Sky/raw/refs/heads/main/downloads/Vertice-Sky-Setup.exe). Abrí el asistente, elegí si querés acceso directo en el escritorio y pulsá **Instalar**. No hace falta la consola ni permisos de administrador. Windows 10/11 con .NET Framework 4.8.
 
 1. Ingresá tu clave de Vértice API en la aplicación y pulsá **Conectar y guardar**.
 2. Seleccioná un modelo del catálogo y escribí o dictá tu instrucción.
