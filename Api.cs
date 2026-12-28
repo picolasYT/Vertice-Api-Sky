@@ -73,14 +73,14 @@ public sealed class VerticeClient {
         return sb.ToString();
     }
 }
-public record Decision(string Answer,string Action,string Label,int? X,int? Y,string Target) {
+public record Decision(string Answer,string Action,string Label,int? X,int? Y,string Target,int Monitor=1,int? X2=null,int? Y2=null,bool Done=true) {
     public static Decision Parse(string raw) {
         try {
             var start=raw.IndexOf('{'); var end=raw.LastIndexOf('}'); if(start<0||end<=start)throw new FormatException();
             using var d=JsonDocument.Parse(raw[start..(end+1)]); var r=d.RootElement;
             string Str(string k)=>r.TryGetProperty(k,out var v)&&v.ValueKind==JsonValueKind.String?v.GetString()??"":"";
             int? Num(string k)=>r.TryGetProperty(k,out var v)&&v.TryGetInt32(out var n)&&n>=0&&n<=1000?n:null;
-            return new(Str("answer"),Str("action").ToLowerInvariant(),Str("label"),Num("x"),Num("y"),Str("target"));
+            return new(Str("answer"),Str("action").ToLowerInvariant(),Str("label"),Num("x"),Num("y"),Str("target"),r.TryGetProperty("monitor",out var m)&&m.TryGetInt32(out var mi)&&mi>0?mi:1,Num("x2"),Num("y2"),!r.TryGetProperty("done",out var done)||done.ValueKind!=JsonValueKind.False);
         } catch {return new(raw,"none","",null,null,"");}
     }
 }

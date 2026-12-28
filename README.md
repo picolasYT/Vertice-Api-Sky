@@ -1,42 +1,21 @@
-# Vértice Sky 2.0
+# Vértice Sky 2.1
 
-Asistente original para Windows 10/11 x64, inspirado funcionalmente en BUA Dive. Sin suscripción de la aplicación, sin claves de terceros y sin modelos de chat locales. Se conecta a Vértice API mediante el protocolo compatible con OpenAI.
+Asistente de escritorio original para Windows x64, con Vértice AI. [Instalador](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.1.0/VerticeSky-Setup.exe) · [Versión portable](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.1.0/VerticeSky-Windows-x64.zip).
 
-## Empezar
+## Usar
+1. Ingresá la clave de Vértice y conectá. Elegí el modelo; para visión, seleccioná uno multimodal.
+2. La barra flotante muestra la tarea, el estado, la transcripción y los controles. Podés ocultar la ventana de control y recuperarla con ↗.
+3. Alt+Shift+Espacio activa/desactiva escucha continua con transcripción parcial. Decí «pausa», «retomar», «detener», «autorizar», «rechazar» o «dejar de escuchar». Alt+Shift+P pausa/retoma; Alt+Shift+S detiene las tareas. Una instrucción nueva interrumpe la anterior y la guarda en una pila de tareas en memoria.
+4. Activá captura de pantalla y elegí un monitor o todos. Las capturas se actualizan por paso, no son un video continuo. El modelo señala, dibuja una línea, propone clic, doble clic, scroll, escritura, teclas permitidas o apertura; autorizá cada acción. Tras ejecutar comprueba el estado y propone el siguiente paso. Pausar cancela la solicitud y la propuesta; retomar captura de nuevo. El límite de 12 pasos protege de bucles.
+5. En ajustes, «Encontrar el modelo más rápido» mide hasta 5 modelos del catálogo y elige el de menor latencia total en una consulta corta. La prueba puede consumir créditos y no garantiza la velocidad en visión.
 
-1. Descargá [VerticeSky-Setup.exe](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.0.0/VerticeSky-Setup.exe), abrilo y seguí el instalador. Si preferís la versión portable, descargá [VerticeSky-Windows-x64.zip](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.0.0/VerticeSky-Windows-x64.zip) y extraé todos los archivos.
-2. Ingresá tu clave de Vértice y pulsá **Guardar y cargar modelos**. El endpoint predeterminado es `https://vertice-api-u7tm.onrender.com/v1`.
-3. Elegí un modelo del catálogo. Podés escribir un ID manual si el catálogo no está disponible.
-4. Para preguntas de pantalla, elegí un modelo que admita imágenes (opcionalmente en el campo de visión), un monitor y activá **Compartir pantalla al enviar**.
-5. Enviá una consulta o pulsá **Micrófono** (Alt+Shift+Espacio). Se muestra la transcripción antes de enviarla; podés habilitar el envío automático del dictado en Ajustes. Esc detiene la operación.
-
-## Qué hace
-
-- Chat con contexto de sesión y streaming SSE cuando el proveedor lo admite.
-- Captura puntual de monitor, sin grabación permanente. Se oculta la ventana antes de capturar.
-- Señalización sobre el escritorio con un círculo transparente, sin mover el mouse.
-- Propuestas de clic y apertura de aplicaciones o enlaces, con confirmación explícita para cada acción. No ejecuta comandos de shell. Continuar vuelve a observar y solicita el siguiente paso.
-- Modo compacto, ventana siempre encima, voz de Windows, historial en memoria y opción de detener.
-- Clave cifrada mediante DPAPI de Windows, ligada al usuario; no se incluye en el repositorio.
-
-### Voz
-
-La transcripción usa el reconocimiento local de Windows en español y el micrófono predeterminado; instalá el paquete de idioma y voz si no está disponible. La lectura usa una voz instalada, preferentemente española. No es conversación full-duplex: el dictado es por turno. No necesita un servicio de voz externo.
-
-### Costos y privacidad
-
-La app no cobra, pero Vértice puede aplicar sus propios límites, créditos o planes. El texto y las capturas autorizadas se envían a Vértice y a los proveedores que este seleccione. No compartas pantallas con contraseñas u otros datos privados. La visión necesita un modelo multimodal y las coordenadas son aproximadas; revisá los puntos antes de autorizar clics.
+## Voz y privacidad
+La escucha usa el reconocedor de español instalado en Windows, en modo continuo mientras está activo. Requiere el componente de reconocimiento de voz y permiso de micrófono; no utiliza un proveedor adicional. Para evitar que el micrófono reconozca su propia voz, la lectura de respuestas solo se activa con la escucha apagada. Las capturas se envían únicamente si activás visión y se comparten con Vértice y el proveedor del modelo. No compartas datos sensibles. El usuario autoriza las acciones de entrada. La clave se cifra con DPAPI. El agente no ejecuta comandos arbitrarios. No cobra suscripción; Vértice aplica sus límites.
 
 ## Compilar
-
-Requiere SDK de .NET 10 para Windows. En PowerShell:
-
 ```powershell
 dotnet build -c Release
 dotnet publish -c Release -r win-x64 --self-contained true -o publish
 .\publish\VerticeSky.exe
 ```
-
-Mantené `voice.ps1` junto al ejecutable. El archivo ZIP de compilación incluye el runtime. También podés obtener el ZIP desde la ejecución de Actions, en la sección Artifacts. El instalador y el ejecutable no están firmados. No necesita administrador.
-
-Referencia funcional: [BUA Dive](https://github.com/AliSharjeell/BUADive). Vértice Sky no contiene código ni assets copiados de ese proyecto y no está afiliado a SkyDive.
+El instalador se genera con Inno Setup mediante GitHub Actions. No está firmado. No requiere administrador. Referencia funcional BUA Dive, sin copiar su código ni su interfaz.
