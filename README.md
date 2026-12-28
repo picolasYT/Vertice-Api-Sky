@@ -1,31 +1,42 @@
-# Vértice Sky
+# Vértice Sky 2.0
 
-Asistente de escritorio para Windows x64 que utiliza exclusivamente [Vértice API](https://vertice-api-u7tm.onrender.com/).
+Asistente original para Windows 10/11 x64, inspirado funcionalmente en BUA Dive. Sin suscripción de la aplicación, sin claves de terceros y sin modelos de chat locales. Se conecta a Vértice API mediante el protocolo compatible con OpenAI.
 
-## Instalación
+## Empezar
 
-Descargá [Vertice-Sky-Setup.exe](https://github.com/picolasYT/Vertice-Api-Sky/raw/refs/heads/main/downloads/Vertice-Sky-Setup.exe). Abrí el asistente, elegí si querés acceso directo en el escritorio y pulsá **Instalar**. No hace falta la consola ni permisos de administrador. Windows 10/11 con .NET Framework 4.8.
+1. Abrí la aplicación descargada de [Releases](https://github.com/picolasYT/Vertice-Api-Sky/releases), o compilá desde código.
+2. Ingresá tu clave de Vértice y pulsá **Guardar y cargar modelos**. El endpoint predeterminado es `https://vertice-api-u7tm.onrender.com/v1`.
+3. Elegí un modelo del catálogo. Podés escribir un ID manual si el catálogo no está disponible.
+4. Para preguntas de pantalla, elegí un modelo que admita imágenes (opcionalmente en el campo de visión), un monitor y activá **Compartir pantalla al enviar**.
+5. Enviá una consulta o pulsá **Micrófono** (Alt+Shift+Espacio). Se muestra la transcripción antes de enviarla; podés habilitar el envío automático del dictado en Ajustes. Esc detiene la operación.
 
-1. Ingresá tu clave de Vértice API en la aplicación y pulsá **Conectar y guardar**.
-2. Seleccioná un modelo del catálogo y escribí o dictá tu instrucción.
-3. Pulsá **Crear plan**. Revisá la respuesta y cada acción antes de aprobarla.
+## Qué hace
 
-La captura de pantalla es opcional y se solicita una confirmación antes de enviarla. Usá un modelo que acepte imágenes si habilitás esa opción. El dictado depende del reconocimiento de voz de Windows y un idioma instalado. Las credenciales se guardan mediante DPAPI por usuario.
+- Chat con contexto de sesión y streaming SSE cuando el proveedor lo admite.
+- Captura puntual de monitor, sin grabación permanente. Se oculta la ventana antes de capturar.
+- Señalización sobre el escritorio con un círculo transparente, sin mover el mouse.
+- Propuestas de clic y apertura de aplicaciones o enlaces, con confirmación explícita para cada acción. No ejecuta comandos de shell. Continuar vuelve a observar y solicita el siguiente paso.
+- Modo compacto, ventana siempre encima, voz de Windows, historial en memoria y opción de detener.
+- Clave cifrada mediante DPAPI de Windows, ligada al usuario; no se incluye en el repositorio.
 
-## Alcance de esta versión
+### Voz
 
-Versión inicial independiente en C# y WinForms: consulta del catálogo, chat con planes JSON, dictado, captura opcional y acciones básicas de escritorio (abrir aplicaciones permitidas, abrir enlaces HTTPS, clics, texto y teclas). Cada plan requiere aprobación. No incluye todavía el motor de accesibilidad, el cursor avanzado, la transcripción propia ni todos los modos de automatización de BUADive.
+La transcripción usa el reconocimiento local de Windows en español y el micrófono predeterminado; instalá el paquete de idioma y voz si no está disponible. La lectura usa una voz instalada, preferentemente española. No es conversación full-duplex: el dictado es por turno. No necesita un servicio de voz externo.
 
-## Compilación
+### Costos y privacidad
 
-En Windows con .NET Framework 4.8 Developer Pack:
+La app no cobra, pero Vértice puede aplicar sus propios límites, créditos o planes. El texto y las capturas autorizadas se envían a Vértice y a los proveedores que este seleccione. No compartas pantallas con contraseñas u otros datos privados. La visión necesita un modelo multimodal y las coordenadas son aproximadas; revisá los puntos antes de autorizar clics.
+
+## Compilar
+
+Requiere SDK de .NET 10 para Windows. En PowerShell:
 
 ```powershell
-./build.ps1
+dotnet build -c Release
+dotnet publish -c Release -r win-x64 --self-contained true -o publish
+.\publish\VerticeSky.exe
 ```
 
-Produce `dist/VerticeSky.exe` y `dist/Vertice-Sky-Setup.exe` y ejecuta pruebas básicas de cifrado, análisis de planes y empaquetado. El instalador inicial no está firmado. La conexión real requiere una clave y modelo válidos.
+Mantené `voice.ps1` junto al ejecutable. El archivo ZIP de compilación incluye el runtime. También podés obtener el ZIP desde la ejecución de Actions, en la sección Artifacts. El ejecutable no está firmado. No necesita administrador.
 
-## Créditos
-
-Inspirado en [BUADive](https://github.com/AliSharjeell/BUADive), creado por **Ali Sharjeel** y sus colaboradores. El concepto de agente de escritorio por voz y texto parte de ese trabajo. Esta versión contiene una implementación independiente en C# adaptada para Vértice API por **Picolas**.
+Referencia funcional: [BUA Dive](https://github.com/AliSharjeell/BUADive). Vértice Sky no contiene código ni assets copiados de ese proyecto y no está afiliado a SkyDive.

@@ -1,3 +1,6 @@
-dist/
+bin/
+obj/
+publish/
+.vs/
 *.user
-*.pdb
+*.zip
