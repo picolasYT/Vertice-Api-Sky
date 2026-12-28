@@ -15,13 +15,25 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet build -c Release
       - run: dotnet publish -c Release -r win-x64 --self-contained true -o publish
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "Inno Setup installation failed." }
+          }
+          & $iscc installer.iss
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path "VerticeSky-Setup.exe")) { throw "Installer build failed." }
       - name: Package
         shell: pwsh
         run: Compress-Archive -Path publish/* -DestinationPath VerticeSky-Windows-x64.zip
       - uses: actions/upload-artifact@v4
         with:
           name: VerticeSky-Windows-x64
-          path: VerticeSky-Windows-x64.zip
+          path: |
+            VerticeSky-Windows-x64.zip
+            VerticeSky-Setup.exe
       - name: Publish v2 release
         if: github.ref == 'refs/heads/main'
         env:
@@ -30,7 +42,8 @@ jobs:
         run: |
           gh release view v2.0.0 *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload v2.0.0 VerticeSky-Windows-x64.zip --clobber
+            gh release upload v2.0.0 VerticeSky-Windows-x64.zip VerticeSky-Setup.exe --clobber
+            if ($LASTEXITCODE -ne 0) { throw "Release upload failed." }
           } else {
-            gh release create v2.0.0 VerticeSky-Windows-x64.zip --title "Vértice Sky 2.0" --notes "Aplicación nativa de Windows x64. Extraé el ZIP y ejecutá VerticeSky.exe."
+            gh release create v2.0.0 VerticeSky-Windows-x64.zip VerticeSky-Setup.exe --title "Vértice Sky 2.0" --notes "Aplicación nativa de Windows x64. Ejecutá VerticeSky-Setup.exe para instalar o extraé el ZIP para usar la versión portable."
           }

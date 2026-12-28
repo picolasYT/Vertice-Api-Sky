@@ -4,7 +4,7 @@ Asistente original para Windows 10/11 x64, inspirado funcionalmente en BUA Dive.
 
 ## Empezar
 
-1. Abrí la aplicación descargada de [Releases](https://github.com/picolasYT/Vertice-Api-Sky/releases), o compilá desde código.
+1. Descargá [VerticeSky-Setup.exe](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.0.0/VerticeSky-Setup.exe), abrilo y seguí el instalador. Si preferís la versión portable, descargá [VerticeSky-Windows-x64.zip](https://github.com/picolasYT/Vertice-Api-Sky/releases/download/v2.0.0/VerticeSky-Windows-x64.zip) y extraé todos los archivos.
 2. Ingresá tu clave de Vértice y pulsá **Guardar y cargar modelos**. El endpoint predeterminado es `https://vertice-api-u7tm.onrender.com/v1`.
 3. Elegí un modelo del catálogo. Podés escribir un ID manual si el catálogo no está disponible.
 4. Para preguntas de pantalla, elegí un modelo que admita imágenes (opcionalmente en el campo de visión), un monitor y activá **Compartir pantalla al enviar**.
@@ -37,6 +37,6 @@ dotnet publish -c Release -r win-x64 --self-contained true -o publish
 .\publish\VerticeSky.exe
 ```
 
-Mantené `voice.ps1` junto al ejecutable. El archivo ZIP de compilación incluye el runtime. También podés obtener el ZIP desde la ejecución de Actions, en la sección Artifacts. El ejecutable no está firmado. No necesita administrador.
+Mantené `voice.ps1` junto al ejecutable. El archivo ZIP de compilación incluye el runtime. También podés obtener el ZIP desde la ejecución de Actions, en la sección Artifacts. El instalador y el ejecutable no están firmados. No necesita administrador.
 
 Referencia funcional: [BUA Dive](https://github.com/AliSharjeell/BUADive). Vértice Sky no contiene código ni assets copiados de ese proyecto y no está afiliado a SkyDive.
